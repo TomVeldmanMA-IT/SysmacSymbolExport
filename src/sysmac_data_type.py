@@ -26,6 +26,10 @@ BASE_TYPES = [
 ]
 
 INTERNAL_TYPES = {
+    '_sDT'                  : sDT,
+    '_sSOCKET'              : sSOCKET,
+    '_sSOCKET_ADDRESS'      : sSOCKET_ADDRESS,
+    '_sTimer'               : sTimer,
     '_sAXIS_REF_STA'        : sAXIS_REF_STA,
     '_sAXIS_REF_DET'        : sAXIS_REF_DET,
     '_sAXIS_REF_STA_DRV'    : sAXIS_REF_STA_DRV,
