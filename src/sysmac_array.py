@@ -5,7 +5,7 @@ from itertools import product
 from typing import List
 
 
-from sysmac_data_type import SysmacDataType, BASE_TYPES, INTERNAL_TYPES
+from sysmac_data_type import SysmacDataType, BASE_TYPES, INTERNAL_TYPES, TIME_TYPES
 
 
 @dataclass
@@ -50,10 +50,17 @@ class SysmacArray:
     @property
     def base_type(self) -> str:
         return self._base_type
+    @base_type.setter
+    def base_type(self, value):
+        self._base_type = value
 
     @property
     def is_base_type(self):
         return self.base_type in BASE_TYPES
+
+    @property
+    def is_time_type(self):
+        return self.base_type in TIME_TYPES
 
     @property
     def is_internal_type(self):
