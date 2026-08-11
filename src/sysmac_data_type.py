@@ -25,7 +25,18 @@ BASE_TYPES = [
     'WORD'
 ]
 
+TIME_TYPES = [
+    'TIME',
+    'TIME_OF_DAY',
+    'DATE',
+    'DATE_AND_TIME',
+]
+
 INTERNAL_TYPES = {
+    '_sDT'                  : sDT,
+    '_sSOCKET'              : sSOCKET,
+    '_sSOCKET_ADDRESS'      : sSOCKET_ADDRESS,
+    '_sTimer'               : sTimer,
     '_sAXIS_REF_STA'        : sAXIS_REF_STA,
     '_sAXIS_REF_DET'        : sAXIS_REF_DET,
     '_sAXIS_REF_STA_DRV'    : sAXIS_REF_STA_DRV,
@@ -141,6 +152,10 @@ class SysmacDataType:
     @property
     def is_internal_type(self):
         return self.base_type in INTERNAL_TYPES.keys()
+
+    @property
+    def is_time_type(self):
+        return self.base_type in TIME_TYPES
 
     @property
     def is_string(self):

@@ -102,7 +102,11 @@ class SysmacSolution:
         # Go through that list to expand the variables till getting the members from base type.
         while len(user_type_symbols) > 0:
             s = user_type_symbols.pop()
-            if s.is_base_type:
+            if s.is_time_type:
+                s.base_type = 'LINT'
+                base_type_symbols.append(s)
+                continue
+            elif s.is_base_type:
                 base_type_symbols.append(s)
                 continue
             elif s.is_internal_type:
@@ -111,7 +115,10 @@ class SysmacSolution:
             elif s.is_array:
                 array_symbol = SysmacArray(s)
                 array_vars = array_symbol.expand()
-                if array_symbol.is_base_type:
+                if array_symbol.is_time_type:
+                    array_symbol.base_type = 'LINT'
+                    base_type_symbols.extend(array_vars)
+                elif array_symbol.is_base_type:
                     base_type_symbols.extend(array_vars)
                 elif array_symbol.is_internal_type:
                     # TODO
@@ -130,7 +137,10 @@ class SysmacSolution:
                         new_symbol.parent = None
                         new_symbol.namespace = None
                         new_symbol.name = f'{s.name}.{child.name}'
-                        if child.is_base_type:
+                        if child.is_time_type:
+                            new_symbol.base_type = 'LINT'
+                            base_type_symbols.append(new_symbol)
+                        elif child.is_base_type:
                             base_type_symbols.append(new_symbol)
                         elif child.is_internal_type:
                             root = ET.fromstring(get_internal_type(child.base_type))
