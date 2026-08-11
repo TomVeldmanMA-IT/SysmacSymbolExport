@@ -21,6 +21,6 @@
 # SOFTWARE.
 #
 
-__version__ = '0.2.3.2'
+__version__ = '0.2.3.3'
 __author__ = 'Loïc GRENON; Tom Veldman'
 APP_NAME = "SysmacSymbolExport"
